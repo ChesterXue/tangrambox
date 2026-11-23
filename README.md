@@ -1,0 +1,36 @@
+# office-toolkit（工作名，正式名在 S0 敲定）
+
+> 开源、**离线优先**的办公小工具百宝箱 —— Tauri 2 + Rust，插件化架构。
+> 面向中文办公场景，全部工具本地离线运行，**内网 / 涉密环境可用**，绿色便携。
+
+## 为什么存在
+
+- 万彩办公大师（OfficeBox）已于 **2026-05-26 停服下架**，官方不再维护，离线包成为绝版。
+- 现有开源工具箱（Stirling PDF、toolknit-desktop、jt-doc-tools 等）没有一个主打「完全离线 + 内网可用 + 中文办公」这个组合，留出了真空。
+- 本项目要做的，是把那个被验证过的「工具箱」产品形态，用**干净房间（clean-room）方式**重新实现一遍，交给社区共同维护。
+
+## 合规声明
+
+本项目是独立的 clean-room 实现，**与广州万彩信息技术有限公司及其 OfficeBox 产品无任何关联**，不包含其任何代码、图标、文案或素材；「万彩办公大师」「OfficeBox」等名称仅在介绍历史背景时以文字形式提及。红线与合法路径见 [docs/POSITIONING.md](docs/POSITIONING.md)，硬约束写入 [GOVERNANCE.md](GOVERNANCE.md)。
+
+## 当前状态
+
+**计划阶段（S0 未开始）**——治理文件与插件契约草案已落盘，尚未写业务代码。阶段划分与门禁见 [ROADMAP.md](ROADMAP.md)，完整计划见 [docs/PLAN.md](docs/PLAN.md)。
+
+## 文档索引
+
+| 文档 | 内容 |
+|---|---|
+| [ROADMAP.md](ROADMAP.md) | S0–S4 五阶段总览、周期、门禁 |
+| [docs/PLAN.md](docs/PLAN.md) | 完整分阶段计划（交付物、任务表、调整说明） |
+| [GOVERNANCE.md](GOVERNANCE.md) | 角色分层、决策流程、破坏性变更、合规硬规则 |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | 两条贡献路径（插件 / 核心）、PR 规范 |
+| [MAINTAINERS.md](MAINTAINERS.md) | 谁负责什么 |
+| [PLUGIN_CONTRACT.md](PLUGIN_CONTRACT.md) | **插件契约 v0.1 草案（项目核心资产）** |
+| [docs/POSITIONING.md](docs/POSITIONING.md) | 目标用户、竞品对比、差异化、合规边界 |
+| [docs/TOOLS.md](docs/TOOLS.md) | 首批 4–5 个工具及各自的「最小可用定义」 |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Tauri 2 分层、插件隔离、S1 任务与决策点 |
+
+## License
+
+[Apache-2.0](LICENSE) —— 含明确专利授权，对个人与商业使用均宽松，避免 AGPL 在网络分发条款上的不确定性。
