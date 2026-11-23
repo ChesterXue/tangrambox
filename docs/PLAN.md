@@ -10,7 +10,7 @@
 3. **S0 门禁新增：竞品调研完成**——toolknit-desktop / jt-doc-tools / 兰台 等对比结论写入 [POSITIONING.md](POSITIONING.md#竞品与相邻项目)，先确认差异化再动工。
 4. **首批工具清单落成 [TOOLS.md](TOOLS.md)**：每个工具写一句「最小可用定义」（什么算做完了），不是功能列表。
 5. **S1 架构参考落成 [ARCHITECTURE.md](ARCHITECTURE.md)**（原稿 S1 的架构叙述与任务表迁出，计划里只留门禁与决策点）。
-6. **仓库命名列入 S0**：当前工作名 `office-toolkit`，正式名须避开「万彩 / OfficeBox / 办公大师」及其变体。
+6. **仓库命名**：已于 2026-11-23 提前定名 **TangramBox（七巧盒）**，仓库 / 目录名 `tangrambox`——避开被阿里/地图引擎等占用的 Tangram 本名，也避开「万彩 / OfficeBox / 办公大师」及其变体；S0 只需复核商标与域名余量。
 
 ---
 

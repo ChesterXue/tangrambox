@@ -2,6 +2,8 @@
 
 ## Tauri 2 分层
 
+> 设计哲学：**宿主即 harness，万物皆插件**——内置工具与你自己写的小工具走同一套插件契约，没有后门和特权通道（借鉴 agent harness 的组织方式）。
+
 Tauri v2 的经典分层是**小型 Rust 核心（系统级特权）+ WebView（UI 与业务编排）+ IPC 桥**：
 
 ```
@@ -29,7 +31,7 @@ Tauri v2 的经典分层是**小型 Rust 核心（系统级特权）+ WebView（
 ## 仓库结构草案（monorepo）
 
 ```
-office-toolkit/
+tangrambox/
 ├── apps/desktop/        # Tauri 宿主（Rust core + TS UI）
 ├── plugins/             # 内置插件（首批 4 个）
 │   └── pdf-merge/
