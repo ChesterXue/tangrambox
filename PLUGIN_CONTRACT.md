@@ -111,7 +111,7 @@ JSON-RPC 2.0，**换行分隔 JSON（NDJSON）over stdio**。
 
 - `message` 必须对**用户**可读（不是给开发者看的堆栈）；`hint` 给出下一步动作。
 - 保留码段：`E_INPUT_*`（入参/源文件问题）、`E_OUTPUT_*`（写入问题）、`E_PERMISSION_*`、`E_TIMEOUT`、`E_INTERNAL`。
-- 「失败时有清晰错误提示」是 [TOOLS.md](../docs/TOOLS.md) 中「日常可用」验收的一部分。
+- 「失败时有清晰错误提示」是 [TOOLS.md](docs/TOOLS.md) 中「日常可用」验收的一部分。
 
 ## 8. 版本兼容策略
 
