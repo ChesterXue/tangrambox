@@ -4,7 +4,7 @@
 > 面向中文办公场景，全部工具本地离线运行，**内网 / 涉密环境可用**，绿色便携。
 > 目标平台：**Windows 10 / 11** 与 **Ubuntu 22.04+（x64）**；macOS 次优先——欢迎贡献，不作门禁承诺。
 
-**名字的来历**：七巧板七块基本形可拼出万物——正如一个宿主（harness）加一套插件契约，就能拼出任何人想要的工具箱；你自己写的小工具按契约打包，也是其中一块。仓库名取 `tangrambox`（GitHub 精确同名 0 仓；避开被阿里/地图引擎等占用的 Tangram 本名，也避开「万彩 / OfficeBox / 办公大师」及变体）。
+**名字的来历**：七巧板七块基本形可拼出万物——正如一个宿主（harness）加一套插件契约，就能拼出任何人想要的工具箱；你自己写的小工具按契约打包，也是其中一块。仓库名取 `tangrambox`（2026-11-23 经 GitHub Search API 检索，精确同名仓库 0 个；避开被阿里/地图引擎等占用的 Tangram 本名，也避开「万彩 / OfficeBox / 办公大师」及变体）。商标与域名复核仍是 S0 收尾待办，见 [docs/POSITIONING.md](docs/POSITIONING.md#命名与商标s0-收尾待办)。
 
 ## 设计思想：万物皆插件
 
@@ -22,7 +22,7 @@
 
 ## 当前状态
 
-**计划阶段（S0 未开始）**——治理文件与插件契约草案已落盘，尚未写业务代码。阶段划分与门禁见 [ROADMAP.md](ROADMAP.md)，完整计划见 [docs/PLAN.md](docs/PLAN.md)。
+**S0 收尾**——治理文件、插件契约 v0.1（含可运行参考插件）、首批工具清单、合规边界与 PR/Issue 模板已落盘；竞品已复核。仍剩商标/域名复核、发起者 GitHub 用户名与 Tauri 骨架初始化（S1 第一块砖），尚未写业务代码。收尾清单见 [docs/PLAN.md §S0 收尾清单](docs/PLAN.md#s0-收尾清单阻塞-s1-的事项)，阶段划分与门禁见 [ROADMAP.md](ROADMAP.md)。
 
 ## 文档索引
 
@@ -34,8 +34,9 @@
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 两条贡献路径（插件 / 核心）、PR 规范 |
 | [MAINTAINERS.md](MAINTAINERS.md) | 谁负责什么 |
 | [PLUGIN_CONTRACT.md](PLUGIN_CONTRACT.md) | **插件契约 v0.1 草案（项目核心资产）** |
+| [examples/hello-world/](examples/hello-world/README.md) | 契约的可运行参考插件（照此一天跑通） |
 | [docs/POSITIONING.md](docs/POSITIONING.md) | 目标用户、竞品对比、差异化、合规边界 |
-| [docs/TOOLS.md](docs/TOOLS.md) | 首批 4–5 个工具及各自的「最小可用定义」 |
+| [docs/TOOLS.md](docs/TOOLS.md) | 首批 4 个核心工具 + OCR 可选，及各自的「最小可用定义」 |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Tauri 2 分层、插件隔离、S1 任务与决策点 |
 
 ## License

@@ -7,7 +7,7 @@
 你只需要理解[插件契约](PLUGIN_CONTRACT.md)，**不需要读懂宿主代码库**。这是刻意设计：插件贡献门槛越低，贡献者池子越大。万物皆插件——你按契约打包的**自己的小工具**，与内置工具完全平权、是一等公民；开个 issue 对齐方向、走路径 A，就能装进箱子。
 
 1. 先开一个 issue 说你要做什么插件（**先讨论，再 PR**——避免你花一周写一个方向不对的插件）。
-2. 用 `plugin-template` 脚手架生成骨架（S2 提供；S2 之前参考契约 §9 的 Hello World 自行起步）。
+2. 用 `plugin-template` 脚手架生成骨架（S2 提供；S2 之前直接复制契约 §9 的参考插件 `examples/hello-world/` 起步）。
 3. 本地跑通：`tauri dev` 里能看到你的插件、能完成一次真实文件操作。
 4. 提 PR，附：功能截图或 60 秒内录屏、勾选 PR 检查清单。
 
@@ -25,7 +25,7 @@
 - Node 20+ 与 pnpm
 - Tauri 2 系统依赖（[官方清单](https://v2.tauri.app/start/prerequisites/)）：Ubuntu 需 `webkit2gtk-4.1` 等；Windows 需 WebView2 运行时（Win11 自带，Win10 部分镜像缺，装一下即可）；macOS 需 Xcode CLT
 
-**目标适配平台：Windows 10 / 11 与 Ubuntu（x64）**——你的 PR 至少要在其中一个平台跑通，两个都验更好；平台差异与验收口径见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) 的「平台适配」一节。
+**目标适配平台：Windows 10 / 11 与 Ubuntu 22.04+（x64）**——PR 作者至少要在其中一个平台跑通并在 PR 中注明；**工具功能是否「完成」以两个门禁平台都通过为准**，缺的平台由维护者在合并前补验。平台差异与验收口径见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#平台适配首轮范围windows-1011ubuntu) 的「平台适配」一节。
 
 常用命令（S1 建仓后生效）：
 
@@ -47,6 +47,7 @@ pnpm lint           # 前端 lint（S1 定具体工具链）
   - [ ] 文档同步（契约、README、工具清单如有变化）
   - [ ] 合规：不含 OfficeBox 任何代码/素材；依赖在许可证白名单内
   - [ ] UI 变更附截图或短录屏
+  - [ ] 注明已跑通的平台（Windows 10/11 或 Ubuntu 22.04+）；工具类 PR 由维护者补齐另一平台
 - Commit message 用简洁祈使句（`add pdf-split plugin`、`fix file-lock error message`）。
 
 ## Issue 规范

@@ -1,0 +1,19 @@
+{
+  "title": "Hello World",
+  "fields": [
+    {
+      "key": "text",
+      "type": "text",
+      "label": "要写入的文字",
+      "default": "Hello, TangramBox!",
+      "required": true
+    },
+    {
+      "key": "output",
+      "type": "file_out",
+      "label": "输出文件",
+      "accept": [".txt"],
+      "required": true
+    }
+  ]
+}

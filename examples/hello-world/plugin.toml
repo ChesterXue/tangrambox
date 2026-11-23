@@ -1,0 +1,18 @@
+[plugin]
+id = "hello-world"
+name = "Hello World"
+version = "0.1.0"
+contract_version = "0.1"
+description = "把输入文字写入一个文本文件"
+entry = ["python3", "bin/hello.py", "--stdio"]   # Windows 改为 ["python", ...] 或打包为 hello.exe
+
+[permissions]
+fs_read = []
+fs_write = ["${output}"]
+
+[ui]
+type = "host-form"
+schema = "ui/form.json"
+
+[limits]
+timeout_secs = 10
