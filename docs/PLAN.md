@@ -12,6 +12,7 @@
 5. **S1 架构参考落成 [ARCHITECTURE.md](ARCHITECTURE.md)**（原稿 S1 的架构叙述与任务表迁出，计划里只留门禁与决策点）。
 6. **仓库命名**：已于 2026-11-23 提前定名 **TangramBox（七巧盒）**，仓库 / 目录名 `tangrambox`——避开被阿里/地图引擎等占用的 Tangram 本名，也避开「万彩 / OfficeBox / 办公大师」及其变体；S0 只需复核商标与域名余量。
 7. **设计思想统摄**：把「万物皆插件」升为贯穿全库的核心设计思想——README 立总纲，ROADMAP / 架构 / 插件契约 / 治理 / 贡献指南 / 定位 / 工具清单各自落地为一句话呼应；行文表述为「思路延续自 harness 一脉的组织实践」，不点名具体产品。
+8. **平台适配范围**：目标平台明确为 **Windows 10 / 11 与 Ubuntu（x64）**——开发、CI、验收都以这三个为准，macOS 次优先（欢迎 PR，不进门禁）；README、开发环境说明、架构文档的 CI 矩阵同步此范围，每个工具的验收句都要在两个门禁平台上各验一遍。
 
 ---
 
@@ -94,7 +95,7 @@
 
 **③ 首批 3–5 个工具达到「日常可用」**：标准不是功能多，而是**能在真实工作流里替代一次手动操作，且失败时有清晰错误提示**——每个工具的验收句见 [TOOLS.md](TOOLS.md)。
 
-**④ CI / 发布流水线**：`tauri-apps/tauri-action` 多平台构建 + GitHub Releases；build 与 publish 分离，publish 仅在打 tag / 手动触发时运行。Windows/macOS 代码签名可推迟到 S3，但 CI 至少产出未签名可运行二进制供早期用户试用。
+**④ CI / 发布流水线**：`tauri-apps/tauri-action` 多平台构建（`windows-latest` + `ubuntu-latest`，覆盖 Windows 10/11 与 Ubuntu）+ GitHub Releases；build 与 publish 分离，publish 仅在打 tag / 手动触发时运行。Windows 代码签名可推迟到 S3，但 CI 至少产出未签名可运行二进制供早期用户试用。
 
 ### 门禁
 

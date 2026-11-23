@@ -47,6 +47,19 @@ tangrambox/
 - 契约层面先写死硬规则「插件不得直接访问宿主内部状态」（[PLUGIN_CONTRACT §6](../PLUGIN_CONTRACT.md#6-权限边界硬规则)），隔离实现后补也不断约。
 - **WASM 沙箱后置**：Tauri 生态已有探索（信封协议、双层 ACL），但运行时成熟度仍是路线图项——不作为起步卡点。
 
+## 平台适配（首轮范围：Windows 10/11、Ubuntu）
+
+Windows 10/11 与 Ubuntu 是**同等门禁**的适配目标，macOS 次优先（欢迎 PR，不进 CI 门禁）。
+
+| 平台 | 适配要点 |
+|---|---|
+| **Windows 10 / 11**（x64） | WebView2 运行时：Win11 自带，Win10 部分镜像缺失 → 安装器用 NSIS WebView2 bootstrapper 兜底；打包 MSI / NSIS；**绿色便携形态（zip 单目录）是第一交付物**，对应「拷进 U 盘就能用」的定位 |
+| **Ubuntu 22.04+ LTS**（x64） | 依赖 `webkit2gtk-4.1`（Tauri 官方前置）；打包 deb，便携备选 AppImage；中文渲染依赖 Noto CJK / 文泉驿，随安装依赖声明 |
+| macOS | 次优先：本地可 `tauri dev`，不产出 CI 制品、不进门禁 |
+
+- **CI 矩阵**（S2 交付）：`windows-latest` + `ubuntu-latest` 双腿构建，`tauri-action` 按此矩阵产出未签名制品。
+- **验收口径**：[TOOLS.md](TOOLS.md) 里每个工具的「最小可用定义」必须在上述两个门禁平台上各验一遍——只在一个平台能跑，不算完成。
+
 ## S1 任务表
 
 | 任务 | 验收标准 |

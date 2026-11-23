@@ -23,7 +23,9 @@
 
 - Rust（stable）
 - Node 20+ 与 pnpm
-- Tauri 2 系统依赖（[官方清单](https://v2.tauri.app/start/prerequisites/)）：Linux 需 `webkit2gtk` 等；Windows 需 WebView2（Win10+ 自带）；macOS 需 Xcode CLT
+- Tauri 2 系统依赖（[官方清单](https://v2.tauri.app/start/prerequisites/)）：Ubuntu 需 `webkit2gtk-4.1` 等；Windows 需 WebView2 运行时（Win11 自带，Win10 部分镜像缺，装一下即可）；macOS 需 Xcode CLT
+
+**目标适配平台：Windows 10 / 11 与 Ubuntu（x64）**——你的 PR 至少要在其中一个平台跑通，两个都验更好；平台差异与验收口径见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) 的「平台适配」一节。
 
 常用命令（S1 建仓后生效）：
 
