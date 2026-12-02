@@ -1,6 +1,6 @@
 # 路线图：S0–S4
 
-> **当前阶段：S0（收尾）** ｜ 最近更新：2026-11-23
+> **当前阶段：S1（骨架与插件发现已跑通，PoC 进行中；S0 余项并行收尾）** ｜ 最近更新：2026-12-02
 > 完整计划（交付物、任务表、调整说明）见 [docs/PLAN.md](docs/PLAN.md)。
 > 设计思想：**万物皆插件**——宿主即薄 harness，一切能力平权可插拔，思路延续自 harness 一脉的组织实践（详见 [README](README.md)）。
 
@@ -20,8 +20,8 @@
 
 ## 各阶段一句话
 
-- **S0 治理与设计先行**：在写第一行业务代码之前，把「谁有权做什么、什么算合格贡献、插件长什么样」写下来。交付：治理三件套、`PLUGIN_CONTRACT.md` v0.1（含参考插件）、Apache-2.0、首批工具清单、竞品调研 + 合规边界（[docs/PLAN.md](docs/PLAN.md#s0治理与设计先行23-周)）。剩余：商标/域名复核、发起者 GitHub 用户名、Tauri 骨架。
-- **S1 架构 PoC**：Tauri 宿主 → 插件加载 → 工具执行 → 结果返回，一条真实链路跑通，CI 冒烟测试绿灯（[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)）。
+- **S0 治理与设计先行**：在写第一行业务代码之前，把「谁有权做什么、什么算合格贡献、插件长什么样」写下来。交付：治理三件套、`PLUGIN_CONTRACT.md` v0.1（含参考插件）、Apache-2.0、首批工具清单、竞品调研 + 合规边界（[docs/PLAN.md](docs/PLAN.md#s0治理与设计先行23-周)）。剩余：商标/域名复核、发起者 GitHub 用户名。
+- **S1 架构 PoC**：Tauri 宿主 → 插件加载 → 工具执行 → 结果返回，一条真实链路跑通，CI 冒烟测试绿灯（[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)）。**已完成前两块砖**：Tauri 2 + React/Vite 骨架、窗口启动、`greet` / `host_info` 命令与基础测试；插件注册表的 manifest 校验、目录发现与 `list_plugins` 枚举，界面已显示 `examples/hello-world`。下一步：进程启动、握手与 IPC 路由。
 - **S2 协议定型**：契约 v1.0 + 插件脚手架 + 4 个核心工具达到「日常可用」（OCR 可选）+ 多平台 CI 发布（[docs/TOOLS.md](docs/TOOLS.md)）。
 - **S3 冷启动**：目标不是拉很多人，是让前 3–5 个贡献者留下来。0–500 星阶段只做 GitHub + 中文社区精益运营（[docs/PLAN.md](docs/PLAN.md#s3冷启动与首批贡献者s2-后期启动持续-68-周)）。
 - **S4 治理升级**：把已发生的协作制度化——插件独立维护者、委员会选举触发条件、市场类基础设施延后。

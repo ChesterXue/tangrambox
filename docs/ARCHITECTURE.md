@@ -78,15 +78,19 @@ Windows 10/11 与 Ubuntu 是**同等门禁**的适配目标，macOS 次优先（
 
 ## S1 任务表
 
+> **进度（2026-12-02）**：Tauri 2 + React/Vite 骨架已完成，`greet` / `host_info` 命令跑通；`cargo check/test/clippy/fmt` 与 `pnpm build/lint` 通过，Xvfb 下 `tauri dev` 成功创建 980×720 窗口。插件注册表已完成 manifest 解析与目录发现，前端可枚举插件；下一步：生命周期、握手与 IPC 路由。
+
 | 任务 | 验收标准 |
 |---|---|
-| Tauri 项目骨架 + 前端框架选型（React 或 Solid，建议与 Tauri 官方社区模板一致） | `tauri dev` 可启动，窗口正常渲染 |
-| Rust 核心：插件注册表、生命周期管理、IPC 路由 | 宿主能枚举已安装插件 |
-| 插件发现 / 安装目录 | 开发期扫描 `plugins/`、打包后扫描 OS 用户数据目录；路径写入文档并有测试 |
+| Tauri 项目骨架 + 前端框架选型（已完成：React + Vite） | `tauri dev` 可启动，窗口正常渲染 |
+| Rust 核心：插件注册表、生命周期管理、IPC 路由（进行中：manifest 校验与目录发现已落） | 宿主能枚举已安装插件 |
+| 插件发现 / 安装目录（已完成目录扫描；安装器后置） | 开发期扫描 `plugins/`、打包后扫描 OS 用户数据目录；路径写入文档并有测试 |
 | 参考插件跑通：`examples/hello-world` | 不修改契约即可在宿主中加载并写出一个文本文件 |
 | 第一个真实插件：PDF 合并（或图片格式转换） | 通过宿主 UI 触发，完成一次真实文件操作 |
 | 插件契约 v0.1 与 PoC 对齐 | 契约每一条都能在 PoC 中找到对应实现，或明确标注「暂不支持」并记入契约 §10 |
 | CI 骨架 | `cargo test` + 前端 lint + 至少一个插件的端到端冒烟测试通过 |
+
+**插件发现目录（S1 已实现）**：debug 构建按顺序扫描仓库根 `plugins/`、`examples/`（参考插件）与 Tauri `app_data_dir()/plugins`，同名 `id` 保留首个命中；release 构建只扫描用户数据目录。非法 manifest 进入错误列表而不阻断其他插件。开发时把插件放进 `plugins/` 即可，`examples/hello-world` 会自动出现。
 
 **S1 门禁**（与 [PLAN.md](PLAN.md#s1架构-poc-与骨架34-周) 一致）：外人照契约（含参考插件）一周写出 Hello World 插件；做不到回 S0 迭代，不加第二个工具。
 

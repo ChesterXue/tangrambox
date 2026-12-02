@@ -23,19 +23,22 @@
 
 - Rust（stable）
 - Node 20+ 与 pnpm
-- Tauri 2 系统依赖（[官方清单](https://v2.tauri.app/start/prerequisites/)）：Ubuntu 需 `webkit2gtk-4.1` 等；Windows 需 WebView2 运行时（Win11 自带，Win10 部分镜像缺，装一下即可）；macOS 需 Xcode CLT
+- Tauri 2 系统依赖（[官方清单](https://v2.tauri.app/start/prerequisites/)）：Ubuntu 需 `libwebkit2gtk-4.1-dev`、`libgtk-3-dev`、`libayatana-appindicator3-dev`、`librsvg2-dev`、`libxdo-dev`、`libssl-dev` 等；Windows 需 WebView2 运行时（Win11 自带，Win10 部分镜像缺，装一下即可）；macOS 需 Xcode CLT
 
 **目标适配平台：Windows 10 / 11 与 Ubuntu 22.04+（x64）**——PR 作者至少要在其中一个平台跑通并在 PR 中注明；**工具功能是否「完成」以两个门禁平台都通过为准**，缺的平台由维护者在合并前补验。平台差异与验收口径见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#平台适配首轮范围windows-1011ubuntu) 的「平台适配」一节。
 
-常用命令（S1 建仓后生效）：
+常用命令（仓库根目录）：
 
 ```bash
 pnpm install
-pnpm tauri dev      # 启动宿主
-cargo test -p host  # Rust 核心测试
-cargo fmt --check && cargo clippy -- -D warnings
-pnpm lint           # 前端 lint（S1 定具体工具链）
+pnpm tauri dev                              # 启动宿主
+pnpm build && pnpm lint                     # 前端构建 / 类型检查
+cargo test -p host                          # Rust 核心测试
+cargo fmt --all -- --check
+cargo clippy -p host -- -D warnings
 ```
+
+开发期把插件目录放进仓库根 `plugins/`；`examples/` 下的参考插件也会被自动发现。打包后宿主只扫描 OS 用户数据目录。
 
 ## PR 规范
 

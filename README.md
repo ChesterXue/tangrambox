@@ -22,7 +22,7 @@
 
 ## 当前状态
 
-**S0 收尾**——治理文件、插件契约 v0.1（含可运行参考插件）、首批工具清单、合规边界与 PR/Issue 模板已落盘；竞品已复核。仍剩商标/域名复核、发起者 GitHub 用户名与 Tauri 骨架初始化（S1 第一块砖），尚未写业务代码。收尾清单见 [docs/PLAN.md §S0 收尾清单](docs/PLAN.md#s0-收尾清单阻塞-s1-的事项)，阶段划分与门禁见 [ROADMAP.md](ROADMAP.md)。
+**S1 骨架与插件发现已跑通**——Tauri 2 + React/Vite 宿主已落盘：`greet` / `host_info` / `list_plugins` 三个 command、前端 `pnpm build` / `pnpm lint`、Rust `cargo test` / `clippy` / `fmt` 均通过，`tauri dev` 已成功创建窗口并在界面中枚举到 `examples/hello-world`。治理文件、插件契约 v0.1（含可运行参考插件）、首批工具清单与合规边界此前已完成。S0 余项（商标/域名复核、`MAINTAINERS.md` 发起者用户名）并行收尾；业务工具尚未开始。进度见 [docs/PLAN.md](docs/PLAN.md#s0-收尾清单阻塞-s1-的事项) 与 [ROADMAP.md](ROADMAP.md)。
 
 ## 文档索引
 

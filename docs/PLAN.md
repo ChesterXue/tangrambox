@@ -3,7 +3,7 @@
 > 这不是「60 个工具的排期表」，而是**平台先于功能、治理先于代码**的启动路线。
 > 配套文档：[ROADMAP.md](../ROADMAP.md)（总览）、[GOVERNANCE.md](../GOVERNANCE.md)、[CONTRIBUTING.md](../CONTRIBUTING.md)、[PLUGIN_CONTRACT.md](../PLUGIN_CONTRACT.md)、[POSITIONING.md](POSITIONING.md)、[TOOLS.md](TOOLS.md)、[ARCHITECTURE.md](ARCHITECTURE.md)。
 >
-> **当前状态（2026-11-23）**：S0 收尾——治理/契约/工具清单/合规文档已落盘，PR 与 Issue 模板、契约参考插件、竞品复核已完成；仍剩商标/域名复核、发起者 GitHub 用户名、Tauri 骨架初始化（S1 第一块砖）。业务代码尚未开始。
+> **当前状态（2026-12-02）**：S1 启动——Tauri 2 + React/Vite 宿主骨架已落盘并验证：前端 `pnpm build` / `pnpm lint`，Rust `cargo check` / `cargo test` / `cargo clippy -D warnings` / `cargo fmt --check` 通过，`tauri dev` 在 Xvfb 下成功创建 980×720 窗口；`greet` / `host_info` 两个 command 已跑通。插件注册表完成 manifest 校验与目录发现（开发期 `plugins/` + `examples/`，打包后用户数据目录），前端已枚举到 `examples/hello-world`。下一步：插件进程启动、握手与 IPC 路由。S0 仍剩商标/域名复核与 `MAINTAINERS.md` 发起者 GitHub 用户名，可并行收尾。业务工具尚未开始。
 
 ## 相对原稿的调整（供审阅）
 
@@ -28,7 +28,7 @@
 - [x] 修正坏锚点与 S0 状态表述；README 双语方案改为中文优先 + S3 补英文。
 - [ ] **补 `MAINTAINERS.md` 的发起者 GitHub 用户名**（现在仍是「待补」，治理文件不算完整）。
 - [ ] **中国商标网近似检索 + 域名可用性**（未完成；完成前 S0 不算闭环）。
-- [ ] **初始化 Tauri 骨架**（S1 第一块砖，可在 S0 收尾并行）。
+- [x] **初始化 Tauri 骨架**（S1 第一块砖）：Tauri 2 + React/Vite，`greet` / `host_info` 命令与窗口启动已验证。
 
 ---
 
@@ -164,7 +164,7 @@
 - [x] 1. 创建仓库，写 GOVERNANCE / CONTRIBUTING / ROADMAP / MAINTAINERS（本轮完成）
 - [x] 2. 写出 PLUGIN_CONTRACT v0.1 草案（本轮完成，待 S1 PoC 暴露问题）
 - [x] 3. 许可证 Apache-2.0 + LICENSE 文件（本轮完成）
-- [ ] 4. 初始化 Tauri 项目，跑通「一个按钮触发一个 Rust command 并返回结果」——S1 骨架第一块砖，可与 S0 收尾并行
+- [x] 4. 初始化 Tauri 项目，跑通「一个按钮触发一个 Rust command 并返回结果」——S1 骨架第一块砖（`greet` / `host_info`，2026-12-02）
 - [x] 5. 首批 4 个核心工具 + OCR 可选清单 + 每个一句「最小可用定义」（[TOOLS.md](TOOLS.md)）
 - [x] 6. 契约参考插件（manifest + form.json + 实现 + 时序）与 JSON-RPC 信封补全（[PLUGIN_CONTRACT §9](../PLUGIN_CONTRACT.md#9-参考插件-hello-world目标照此一天跑通)）
 - [x] 7. `.github/` PR / Issue 模板 + 合规勾选项（[PR 模板](../.github/pull_request_template.md)）

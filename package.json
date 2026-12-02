@@ -1,0 +1,12 @@
+{
+  "name": "tangrambox",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.22.0",
+  "scripts": {
+    "dev": "pnpm --filter @tangrambox/desktop dev",
+    "build": "pnpm --filter @tangrambox/desktop build",
+    "lint": "pnpm --filter @tangrambox/desktop lint",
+    "tauri": "pnpm --filter @tangrambox/desktop tauri"
+  }
+}
